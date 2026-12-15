@@ -1,0 +1,36 @@
+# Changelog
+
+## 1.0.21
+- The trip now fades to black when you set off and fades back in when you have arrived, for every trip to another place. For a waypoint it fades in once you stand on it, so you never see the entrance first. Setting Arrival > BlackScreenUntilPlaced turns it off.
+- New setting Arrival > FrontDoors: a whole-place trip comes in through the main door. By default Tenement B arrives from the Open Sewer street instead of the mine tunnels.
+
+## 1.0.18
+- Fixed: the window could still show no text on some systems. It now tries more fonts (Arial, Segoe UI, DejaVu, Unity's built-in font, then any installed font that draws) and only uses one that actually draws.
+
+## 1.0.17
+- Fixed: the Fast Travel window showed no text on systems without the typewriter fonts (Proton/Wine, some Windows installs). It now checks the font is installed and draws, and falls back to the game font otherwise.
+
+## 1.0.16
+- Fixed: travelling to a waypoint in another place now puts you on it with a single SET OFF (the game used to move you to the entrance afterwards, so you had to set off twice).
+
+## 1.0.15
+- New: waypoints of your own. Press NEW WAYPOINT in the list, type a name, and the spot you stand on is saved with the way you were looking and how high you were. Travelling there puts you on it and turns you the same way.
+- New: DELETE WAYPOINT removes one of your waypoints, after a Yes / No question (Enter = Yes, Esc = No).
+- In the name box, Enter saves the waypoint and Esc cancels it.
+- Waypoints are kept in your save, per character.
+
+## 1.0.10
+- Fixed: after travelling from the search list, movement and menus stayed locked until restart.
+
+## 1.0.9
+- Searching with quotes, e.g. "Tenement", matches place names only, so the group and scene headers no longer pull in every place in that group.
+
+## 1.0.8
+- The search box works: type a place's name, group or scene to filter the list. Typing no longer triggers game hotkeys.
+- Esc leaves the search box (the filter stays); a second Esc closes the list.
+
+1.0.7
+- F5 opens the "Where to?" list. It shows the places you have entered, the walk time to each, and the buildings and shops inside them.
+- Travel by foot: the hours pass with the game's own waiting, and you arrive at the door you came in by. Buildings and shops put you at their spot.
+- Esc closes the list instead of opening the pause menu.
+- You can't set off while too hungry, thirsty, hurt or in a conversation, or while being arrested.
