@@ -2,7 +2,7 @@
 
 A BepInEx 6 mod for Obenseuer. Travel to any place you have already been: pick it from the F5 list and the hours it would take to walk there pass while you wait.
 
-Nexus Mods page: https://www.nexusmods.com/games/obeseuer/mods/96
+Nexus Mods page: https://www.nexusmods.com/obeseuer/mods/96
 
 ## Features
 
