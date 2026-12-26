@@ -13,7 +13,7 @@ namespace FastTravelMod
 	{
 		private struct Door { public string scene, to; public float x, z; }
 		internal struct Info { public string name, group; public bool outdoor; }
-		internal struct Poi { public string name, group, scene; public float x, z, y; public bool hasY; public bool hasPoint; public bool hasLook; public float rotX, rotY; }
+		internal struct Poi { public string name, group, scene; public float x, z, y; public bool hasY; public bool hasPoint; public bool hasLook; public float rotX, rotY; public string via; }
 
 		private static readonly List<Door> doors = new List<Door>();
 		private static readonly Dictionary<string, List<int>> byScene = new Dictionary<string, List<int>>(StringComparer.OrdinalIgnoreCase);
@@ -47,7 +47,9 @@ namespace FastTravelMod
 				if (p.Length < 5) continue;
 				bool spot = p[3] != "-";
 				pois.Add(new Poi { name = p[0], group = p[1], scene = p[2], hasPoint = spot,
-					x = spot ? float.Parse(p[3], CultureInfo.InvariantCulture) : 0f, z = spot ? float.Parse(p[4], CultureInfo.InvariantCulture) : 0f });
+					x = spot ? float.Parse(p[3], CultureInfo.InvariantCulture) : 0f, z = spot ? float.Parse(p[4], CultureInfo.InvariantCulture) : 0f,
+					// Optional 6th field: arrive by the spot next to the door that leads to this place (for spots out in a street).
+					via = p.Length > 5 ? p[5] : null });
 			}
 		}
 

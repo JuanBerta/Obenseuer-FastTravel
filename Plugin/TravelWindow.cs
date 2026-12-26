@@ -91,17 +91,25 @@ namespace FastTravelMod
 			{
 				if (string.Equals(scene, here, StringComparison.OrdinalIgnoreCase)) continue;
 				Traveller.Plan plan = Traveller.PlanTo(scene, pos);
-				if (plan.ok) { rows.Add(plan); names.Add(plan.name); }
+				if (plan.ok) { rows.Add(plan); names.Add(plan.group + "|" + plan.name); }
 			}
 			// Points of interest: always listed. One that shares its name with a place above is that place's door, so it's left out.
 			foreach (Routes.Poi poi in Routes.AllPois())
 			{
-				if (names.Contains(poi.name)) continue;
+				if (names.Contains(poi.group + "|" + poi.name)) continue;
 				if (!poi.hasPoint)
 				{
 					// A building: travel to the place behind its door, like a place you've entered.
 					Traveller.Plan door = Traveller.PlanTo(poi.scene, pos);
 					if (!door.ok) continue;
+					if (poi.via != null)
+					{
+						// A spot out in a street: only once you've found it on your map, and you arrive beside its door.
+						Place street = Visited.Get(poi.scene, false);
+						string byDoor;
+						if (!OnMap(poi.name) || street == null || !street.doorEntries.TryGetValue(poi.via, out byDoor)) continue;
+						door.entry = byDoor;
+					}
 					door.name = poi.name;
 					door.group = poi.group;
 					door.key = poi.scene + "|" + poi.name;
@@ -128,6 +136,16 @@ namespace FastTravelMod
 				int g = string.Compare(a.group, b.group, StringComparison.OrdinalIgnoreCase);
 				return g != 0 ? g : string.Compare(a.name, b.name, StringComparison.OrdinalIgnoreCase);
 			});
+		}
+
+		/// <summary>True when the game has put a marker with this name on your map ("Discovered: ...").</summary>
+		private static bool OnMap(string title)
+		{
+			if (MapController.instance == null) return false;
+			foreach (MapController.MapInfo map in MapController.instance.mapInfos)
+				foreach (MapController.LandmarkInfo mark in map.landmarkInfos)
+					if (mark.landmark != null && string.Equals(mark.landmark.title, title, StringComparison.OrdinalIgnoreCase)) return true;
+			return false;
 		}
 
 		private void Update()

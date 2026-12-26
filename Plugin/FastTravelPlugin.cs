@@ -20,7 +20,7 @@ namespace FastTravelMod
 	public class FastTravelPlugin : BaseUnityPlugin
 	{
 		public const string Guid = "com.juanberta.obenseuer.fasttravel";
-		public const string Version = "1.0.21";
+		public const string Version = "1.0.22";
 
 		internal static ManualLogSource Log;
 		internal static ConfigEntry<KeyboardShortcut> OpenKey;
@@ -45,7 +45,8 @@ namespace FastTravelMod
 				new ConfigDescription("Game minutes added for every door, stair or gate the walk goes through.", new AcceptableValueRange<float>(0f, 240f)));
 			MinimumMinutes = Config.Bind("Time", "MinimumMinutes", 20f,
 				new ConfigDescription("No trip takes less than this many game minutes.", new AcceptableValueRange<float>(0f, 600f)));
-			ShowUnvisited = Config.Bind("General", "ShowUnvisitedPlaces", true,
+			// Off by default. The key has a new name because versions up to 1.0.21 wrote "true" into everyone's config file.
+			ShowUnvisited = Config.Bind("General", "ListUnvisitedPlaces", false,
 				"List every place in the map, not only the ones you've entered. Places you haven't been to start at their default spawn point, and the walk is worked out from the map's doors.");
 			CheckNeeds = Config.Bind("Time", "CheckNeeds", true,
 				"Refuse to travel when you couldn't wait that long anyway (too hungry, thirsty, bleeding...), like the game's own waiting.");

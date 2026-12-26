@@ -642,28 +642,28 @@ namespace FastTravelMod
 			"";
 		// Points of interest: name|group|scene|x|z. Interior ones use the spot where their objects are in that scene.
 		internal const string Pois =
-			"Meatshop|Tenement|Interior Bazaar Bar|-|-\n" +
-			"OS Power Company|Tenement|Interior Tenement Kurahaara Home|-|-\n" +
+			"Meatshop|Bazaar|Interior Bazaar Butchershop|-|-\n" +
+			"OS Power Company|Bazaar|Interior Bazaar Power Company|-|-\n" +
 			"Erikson's Claim|Mines|Interior Mines House|-|-\n" +
 			"Kauha's Claim|Mines|Interior Mines Electrical Room 2|-|-\n" +
 			"Potato Mine|Mines|Interior Mines Potato Mine|-|-\n" +
 			"Sauna|Mines|Interior Mines Baths|-|-\n" +
 			"Service Area|Mines|Interior Mines Management|-|-\n" +
-			"Tenement|Mines|Interior Mines Barrack Hotel|-|-\n" +
+			"Tenement|Mines|Open Sewer Mines|-|-|Interior Tenement Deekula Mine Entrance\n" +
 			"Kurahaara Brothers|Tenement|Interior Tenement Greenhouse|-|-\n" +
 			"Möbelmann Furnitures|Tenement|Interior Tenement Deekula C|-|-\n" +
 			"One Stop Shop|Tenement|Interior Tenement General Store|-|-\n" +
 			"Redemption Militia|Tenement|Interior Tenement Redemption Militia|-|-\n" +
 			"Tenement Contract Work|Tenement|Interior Tenement Deekula A|-|-\n" +
-			"Ankea|Tenement|Interior Bazaar General Store|-|-\n" +
-			"Bank|Tenement|Interior Bazaar Bank|-|-\n" +
-			"Bizarre|Tenement|Interior Bazaar Bar|-|-\n" +
-			"Casino|Tenement|Interior Bazaar Casino|-|-\n" +
-			"General Trader|Tenement|Interior Bazaar General Store|-|-\n" +
-			"O-Iron|Tenement|Interior Bazaar O-Iron|-|-\n" +
-			"OS Clothing|Tenement|Interior Tenement House1|-|-\n" +
-			"Pawn Shop|Tenement|Open Sewer Metro|-|-\n" +
-			"Textile Mill|Tenement|Interior Bazaar O-Iron|-|-\n" +
+			"Ankea|Bazaar|Interior Bazaar Ankea|-|-\n" +
+			"Bank|Bazaar|Interior Bazaar Bank|-|-\n" +
+			"Bizarre|Bazaar|Interior Bazaar Bar|-|-\n" +
+			"Casino|Bazaar|Interior Bazaar Casino|-|-\n" +
+			"General Trader|Bazaar|Interior Bazaar General Store|-|-\n" +
+			"O-Iron|Bazaar|Interior Bazaar O-Iron|-|-\n" +
+			"OS Clothing|Bazaar|Interior Bazaar Clothing Shop|-|-\n" +
+			"Pawn Shop|Bazaar|Interior Bazaar Pawn|-|-\n" +
+			"Textile Mill|Bazaar|Interior Bazaar Textile Mill|-|-\n" +
 			"Speakeasy|Tenement|Interior Tenement Speakeasy|-|-\n" +
 			"ATM|Tenement|Interior Tenement Pharmacy|-|-\n" +
 			"Deekula A|Tenement|Interior Tenement Deekula A|-|-\n" +
