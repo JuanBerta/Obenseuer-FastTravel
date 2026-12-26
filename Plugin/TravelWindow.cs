@@ -107,7 +107,7 @@ namespace FastTravelMod
 						// A spot out in a street: only once you've found it on your map, and you arrive beside its door.
 						Place street = Visited.Get(poi.scene, false);
 						string byDoor;
-						if (!OnMap(poi.name) || street == null || !street.doorEntries.TryGetValue(poi.via, out byDoor)) continue;
+						if (!OnMap(poi) || street == null || !street.doorEntries.TryGetValue(poi.via, out byDoor)) continue;
 						door.entry = byDoor;
 					}
 					door.name = poi.name;
@@ -118,6 +118,8 @@ namespace FastTravelMod
 				}
 				Place visitedPlace = Visited.Get(poi.scene, false);
 				if (visitedPlace == null || string.IsNullOrEmpty(visitedPlace.entry)) continue;
+				// Spots out in a street also need their marker on your map.
+				if (poi.scene.StartsWith("Open Sewer", StringComparison.OrdinalIgnoreCase) && !OnMap(poi)) continue;
 				rows.Add(Traveller.PlanPoi(poi, pos));
 			}
 			// Your own waypoints: the same trip as a point of interest, listed under their own group.
@@ -139,12 +141,17 @@ namespace FastTravelMod
 		}
 
 		/// <summary>True when the game has put a marker with this name on your map ("Discovered: ...").</summary>
-		private static bool OnMap(string title)
+		private static bool OnMap(Routes.Poi poi)
 		{
 			if (MapController.instance == null) return false;
 			foreach (MapController.MapInfo map in MapController.instance.mapInfos)
 				foreach (MapController.LandmarkInfo mark in map.landmarkInfos)
-					if (mark.landmark != null && string.Equals(mark.landmark.title, title, StringComparison.OrdinalIgnoreCase)) return true;
+				{
+					if (mark.landmark == null || !string.Equals(mark.landmark.title, poi.name, StringComparison.OrdinalIgnoreCase)) continue;
+					// Two streets both have a "Portapotty", so a spot with coordinates must be near its marker.
+					Vector3 at = mark.GetPosition();
+					if (!poi.hasPoint || new Vector2(at.x - poi.x, at.z - poi.z).magnitude < 10f) return true;
+				}
 			return false;
 		}
 

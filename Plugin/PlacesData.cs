@@ -665,20 +665,20 @@ namespace FastTravelMod
 			"Pawn Shop|Bazaar|Interior Bazaar Pawn|-|-\n" +
 			"Textile Mill|Bazaar|Interior Bazaar Textile Mill|-|-\n" +
 			"Speakeasy|Tenement|Interior Tenement Speakeasy|-|-\n" +
-			"ATM|Tenement|Interior Tenement Pharmacy|-|-\n" +
+			"ATM|Tenement|Open Sewer Tenement|11.46|11.42|-99.94\n" +
 			"Deekula A|Tenement|Interior Tenement Deekula A|-|-\n" +
 			"Deekula B|Tenement|Interior Tenement Deekula B|-|-\n" +
 			"Deekula C|Tenement|Interior Tenement Deekula C|-|-\n" +
 			"Gatehouse|Tenement|Interior Tenement Gatehouse|-|-\n" +
 			"Kolhola|Tenement|Interior Tenement Kolhola|-|-\n" +
-			"Portapotty|Tenement|Interior Tenement A|-|-\n" +
+			"Portapotty|Tenement|Open Sewer Tenement|-13.2|37.77|-99.97\n" +
 			"Tenement A|Tenement|Interior Tenement A|-|-\n" +
 			"Tenement B|Tenement|Interior Tenement B|-|-\n" +
 			"Hostel Warehom|Tenement|Interior Tenement Kolhola|23.5|6.84\n" +
 			"Money Exchange|Tenement|Interior Tenement Kolhola|17.05|6.36\n" +
-			"Portapotty|Mines|Interior Mines Office Mini Hub|-|-\n" +
-			"Elevator to Exit|Mines|Interior Mines Management|-|-\n" +
-			"Ore Drop Off|Mines|Interior Bazaar Mine|-|-\n" +
+			"Portapotty|Mines|Open Sewer Mines|-35.91|43.11|-129.05\n" +
+			"Elevator to Exit|Mines|Open Sewer Mines|64.82|-17.08|-143.04\n" +
+			"Ore Drop Off|Mines|Open Sewer Mines|74.02|-46.54|-143.43\n" +
 			"Shroom Farm|Mines|Interior Mines Shroom Farm Apartment|-|-\n" +
 			"DR. Pena MD|Tenement|Interior Tenement Deekula A|-|-\n" +
 			"";

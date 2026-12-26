@@ -5,6 +5,7 @@
 - Fixed: several shop names led to the wrong building: Textile Mill, Ankea, Meatshop, OS Clothing, OS Power Company and Pawn Shop.
 - Fixed: Bazaar shops (Bank, Bizarre, Casino, General Trader, O-Iron and others) were listed under Tenement.
 - Fixed: Mines > Tenement took you to the motel. It now takes you to the tenement mine entrance, and is listed once that marker is on your map.
+- ATM, both Portapotties, Ore Drop Off and Elevator to Exit now put you beside the thing itself instead of inside a nearby building. They are listed once their marker is on your map.
 
 ## 1.0.21
 - The trip now fades to black when you set off and fades back in when you have arrived, for every trip to another place. For a waypoint it fades in once you stand on it, so you never see the entrance first. Setting Arrival > BlackScreenUntilPlaced turns it off.
