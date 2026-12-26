@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.23
+- Fixed: some buildings were listed twice under two names. Bizarre (Bar Bizarre), Meatshop (Butchershop), OS Power Company (Power Company), Speakeasy and Shroom Farm now appear once.
+
 ## 1.0.22
 - Fixed: places you had never entered were listed. The setting for that was on by default; it is now off (General > ListUnvisitedPlaces).
 - Fixed: several shop names led to the wrong building: Textile Mill, Ankea, Meatshop, OS Clothing, OS Power Company and Pawn Shop.

@@ -642,8 +642,6 @@ namespace FastTravelMod
 			"";
 		// Points of interest: name|group|scene|x|z. Interior ones use the spot where their objects are in that scene.
 		internal const string Pois =
-			"Meatshop|Bazaar|Interior Bazaar Butchershop|-|-\n" +
-			"OS Power Company|Bazaar|Interior Bazaar Power Company|-|-\n" +
 			"Erikson's Claim|Mines|Interior Mines House|-|-\n" +
 			"Kauha's Claim|Mines|Interior Mines Electrical Room 2|-|-\n" +
 			"Potato Mine|Mines|Interior Mines Potato Mine|-|-\n" +
@@ -657,14 +655,12 @@ namespace FastTravelMod
 			"Tenement Contract Work|Tenement|Interior Tenement Deekula A|-|-\n" +
 			"Ankea|Bazaar|Interior Bazaar Ankea|-|-\n" +
 			"Bank|Bazaar|Interior Bazaar Bank|-|-\n" +
-			"Bizarre|Bazaar|Interior Bazaar Bar|-|-\n" +
 			"Casino|Bazaar|Interior Bazaar Casino|-|-\n" +
 			"General Trader|Bazaar|Interior Bazaar General Store|-|-\n" +
 			"O-Iron|Bazaar|Interior Bazaar O-Iron|-|-\n" +
 			"OS Clothing|Bazaar|Interior Bazaar Clothing Shop|-|-\n" +
 			"Pawn Shop|Bazaar|Interior Bazaar Pawn|-|-\n" +
 			"Textile Mill|Bazaar|Interior Bazaar Textile Mill|-|-\n" +
-			"Speakeasy|Tenement|Interior Tenement Speakeasy|-|-\n" +
 			"ATM|Tenement|Open Sewer Tenement|11.46|11.42|-99.94\n" +
 			"Deekula A|Tenement|Interior Tenement Deekula A|-|-\n" +
 			"Deekula B|Tenement|Interior Tenement Deekula B|-|-\n" +
@@ -679,7 +675,6 @@ namespace FastTravelMod
 			"Portapotty|Mines|Open Sewer Mines|-35.91|43.11|-129.05\n" +
 			"Elevator to Exit|Mines|Open Sewer Mines|64.82|-17.08|-143.04\n" +
 			"Ore Drop Off|Mines|Open Sewer Mines|74.02|-46.54|-143.43\n" +
-			"Shroom Farm|Mines|Interior Mines Shroom Farm Apartment|-|-\n" +
 			"DR. Pena MD|Tenement|Interior Tenement Deekula A|-|-\n" +
 			"";
 
