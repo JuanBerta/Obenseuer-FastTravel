@@ -20,7 +20,7 @@ namespace FastTravelMod
 	public class FastTravelPlugin : BaseUnityPlugin
 	{
 		public const string Guid = "com.juanberta.obenseuer.fasttravel";
-		public const string Version = "1.0.23";
+		public const string Version = "1.0.24";
 
 		internal static ManualLogSource Log;
 		internal static ConfigEntry<KeyboardShortcut> OpenKey;
@@ -152,11 +152,16 @@ namespace FastTravelMod
 				if (door.ThisEntrypoint != null && valid.Contains(door.ThisEntrypoint.Name) && !p.doorEntries.ContainsKey(door.OtherLevel))
 					p.doorEntries[door.OtherLevel] = door.ThisEntrypoint.Name;
 			}
+			// Arriving by fast travel is not walking through a door, so it must not mark one as used.
+			bool byMod = Traveller.TakeArrival(scene);
 			// The spot you really came in by from the last place is the one to use again (the floor-1 door, not the basement).
-			if (!string.IsNullOrEmpty(from) && !string.Equals(from, scene, StringComparison.OrdinalIgnoreCase)
+			if (!byMod && !string.IsNullOrEmpty(from) && !string.Equals(from, scene, StringComparison.OrdinalIgnoreCase)
 				&& string.Equals(Changelevel.entrypointScene, scene, StringComparison.OrdinalIgnoreCase)
 				&& valid.Contains(Changelevel.entrypointNameExit ?? ""))
+			{
 				p.doorEntries[from] = Changelevel.entrypointNameExit;
+				p.used.Add(Changelevel.entrypointNameExit);
+			}
 			foreach (string k in new List<string>(p.doorEntries.Keys))
 				if (!valid.Contains(p.doorEntries[k])) p.doorEntries.Remove(k);
 

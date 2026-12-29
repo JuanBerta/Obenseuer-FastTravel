@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.24
+- Fixed: a trip could drop you at a door you had never used, past a locked one (Redemption Militia from the Bazaar side). You now arrive only at a door you have walked through yourself; otherwise at the way you first came in.
+
 ## 1.0.23
 - Fixed: some buildings were listed twice under two names. Bizarre (Bar Bizarre), Meatshop (Butchershop), OS Power Company (Power Company), Speakeasy and Shroom Farm now appear once.
 

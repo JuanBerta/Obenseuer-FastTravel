@@ -14,6 +14,9 @@ namespace FastTravelMod
 		public string scene;
 		public string entry = "";
 		public readonly Dictionary<string, string> doorEntries = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+		// Arrival spots you have really walked in through. doorEntries also holds guesses for doors never used
+		// (they may be locked), so a trip may only pick a door spot that is in here.
+		public readonly HashSet<string> used = new HashSet<string>(StringComparer.Ordinal);
 	}
 
 	/// <summary>Every place this character has entered. Kept in the save.</summary>
@@ -32,7 +35,7 @@ namespace FastTravelMod
 
 		internal static void Clear() { Places.Clear(); }
 
-		// One place per line: scene \t entry \t to=entry;to=entry
+		// One place per line: scene \t entry \t to=entry;to=entry \t used;used
 		internal static string Serialize()
 		{
 			var sb = new StringBuilder();
@@ -46,6 +49,14 @@ namespace FastTravelMod
 					if (!first) sb.Append(';');
 					first = false;
 					sb.Append(Clean(kv.Key)).Append('=').Append(Clean(kv.Value));
+				}
+				sb.Append('\t');
+				first = true;
+				foreach (string u in p.used)
+				{
+					if (!first) sb.Append(';');
+					first = false;
+					sb.Append(Clean(u));
 				}
 				sb.Append('\n');
 			}
@@ -68,6 +79,10 @@ namespace FastTravelMod
 						int eq = pair.IndexOf('=');
 						if (eq > 0) p.doorEntries[pair.Substring(0, eq)] = pair.Substring(eq + 1);
 					}
+				// Saves made before 1.0.24 have no 4th part: no door counts as used until you walk through it.
+				if (f.Length > 3)
+					foreach (string u in f[3].Split(';'))
+						if (u.Length > 0) p.used.Add(u);
 			}
 		}
 

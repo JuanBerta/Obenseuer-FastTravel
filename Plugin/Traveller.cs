@@ -11,6 +11,7 @@ namespace FastTravelMod
 
 		private static Plan pending;
 		private static bool travelling;
+		private static string travelledTo;   // scene the last trip loaded, until the tracker has seen it
 		private static float startedAt;
 
 		// After arriving at a point of interest, we stand you on it once the place has loaded.
@@ -27,6 +28,14 @@ namespace FastTravelMod
 		private static Vector3 verifyLast;
 		private static bool awaitLook;
 		private static float awaitRotX, awaitRotY;
+
+		/// <summary>True (once) if you are in this scene because a trip put you there.</summary>
+		internal static bool TakeArrival(string scene)
+		{
+			bool yes = string.Equals(travelledTo, scene, StringComparison.OrdinalIgnoreCase);
+			travelledTo = null;
+			return yes;
+		}
 
 		internal static Vector3 PlayerPosition()
 		{
@@ -58,8 +67,15 @@ namespace FastTravelMod
 			string byDoor;
 			if (!known) plan.entry = "NONE";
 			else if (FrontDoor(scene, p, out byDoor)) plan.entry = byDoor;
-			else plan.entry = t.lastFrom != null && p.doorEntries.TryGetValue(t.lastFrom, out byDoor) ? byDoor : p.entry;
+			else plan.entry = UsedDoor(p, t.lastFrom, out byDoor) ? byDoor : p.entry;
 			return plan;
+		}
+
+		/// <summary>The arrival spot of the door coming from that place, only if you have walked in through it.</summary>
+		private static bool UsedDoor(Place p, string from, out string entry)
+		{
+			entry = null;
+			return from != null && p.doorEntries.TryGetValue(from, out entry) && p.used.Contains(entry);
 		}
 
 		/// <summary>The FrontDoors setting: arrive at a place through its main door (if you have used it) instead of the nearest one.</summary>
@@ -137,7 +153,7 @@ namespace FastTravelMod
 				bool known = p != null && !string.IsNullOrEmpty(p.entry);
 				string byDoor;
 				if (!known) plan.entry = "NONE";
-				else plan.entry = t.lastFrom != null && p.doorEntries.TryGetValue(t.lastFrom, out byDoor) ? byDoor : p.entry;
+				else plan.entry = UsedDoor(p, t.lastFrom, out byDoor) ? byDoor : p.entry;
 			}
 			minutes = Mathf.Max(FastTravelPlugin.MinimumMinutes.Value, minutes);
 			plan.minutes = Mathf.Max(5, Mathf.RoundToInt(minutes / 5f) * 5);
@@ -230,6 +246,7 @@ namespace FastTravelMod
 				awaitUntil = Time.unscaledTime + 30f;
 			}
 			if (coverUntil > 0f) coverUntil = Time.unscaledTime + 32f;
+			travelledTo = pending.scene;
 			SaveController.ChangeLevel(pending.scene, string.IsNullOrEmpty(pending.entry) ? "NONE" : pending.entry);
 		}
 
