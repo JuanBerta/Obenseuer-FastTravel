@@ -2,9 +2,11 @@
 Travel to any place you have already been. Pick it from the F5 list and the hours it would take to walk there pass as you wait.
 
 === FILE DESCRIPTIONS ===
-Obenseuer-FastTravel-BepInEx6-v1.0.21.zip : Fast Travel 1.0.21 for BepInEx 6. Extract into the Obenseuer folder (replaces the old DLL).
+Obenseuer-FastTravel-BepInEx6-v1.0.24.zip : Fast Travel 1.0.24 for BepInEx 6. Extract into the Obenseuer folder (replaces the old DLL).
 
 === CHANGELOG (Nexus "Changelogs" tab) ===
+1.0.24
+- Fixed: a trip could drop you at a door you had never used, past a locked one (Redemption Militia from the Bazaar side). You now arrive only at a door you have walked through yourself; otherwise at the way you first came in.
 1.0.21
 - The trip now fades to black when you set off and fades back in when you have arrived, for every trip to another place. For a waypoint it fades in once you stand on it, so you never see the entrance first. Setting Arrival > BlackScreenUntilPlaced turns it off.
 - New setting Arrival > FrontDoors: a whole-place trip comes in through the main door. By default Tenement B arrives from the Open Sewer street instead of the mine tunnels.
