@@ -2,9 +2,11 @@
 Travel to any place you have already been. Pick it from the F5 list and the hours it would take to walk there pass as you wait.
 
 === FILE DESCRIPTIONS ===
-Obenseuer-FastTravel-BepInEx6-v1.0.24.zip : Fast Travel 1.0.24 for BepInEx 6. Extract into the Obenseuer folder (replaces the old DLL).
+Obenseuer-FastTravel-BepInEx6-v1.0.25.zip : Fast Travel 1.0.25 for BepInEx 6. Extract into the Obenseuer folder (replaces the old DLL).
 
 === CHANGELOG (Nexus "Changelogs" tab) ===
+1.0.25
+- Fixed: Hostel Warehom and Money Exchange put you in the wrong part of the building.
 1.0.24
 - Fixed: a trip could drop you at a door you had never used, past a locked one (Redemption Militia from the Bazaar side). You now arrive only at a door you have walked through yourself; otherwise at the way you first came in.
 1.0.21
