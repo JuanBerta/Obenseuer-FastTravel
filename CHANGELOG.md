@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.25
+- Fixed: Hostel Warehom put you in the wrong part of the building. It now puts you at the hostel counter, on the right floor.
+
 ## 1.0.24
 - Fixed: a trip could drop you at a door you had never used, past a locked one (Redemption Militia from the Bazaar side). You now arrive only at a door you have walked through yourself; otherwise at the way you first came in.
 

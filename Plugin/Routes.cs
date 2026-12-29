@@ -46,11 +46,19 @@ namespace FastTravelMod
 				string[] p = line.Split('|');
 				if (p.Length < 5) continue;
 				bool spot = p[3] != "-";
-				pois.Add(new Poi { name = p[0], group = p[1], scene = p[2], hasPoint = spot,
+				var poi = new Poi { name = p[0], group = p[1], scene = p[2], hasPoint = spot,
 					x = spot ? float.Parse(p[3], CultureInfo.InvariantCulture) : 0f, z = spot ? float.Parse(p[4], CultureInfo.InvariantCulture) : 0f,
 					// Optional 6th field, for spots out in a street: the floor height (with x, z), or the place whose door you arrive beside.
 					hasY = spot && p.Length > 5, y = spot && p.Length > 5 ? float.Parse(p[5], CultureInfo.InvariantCulture) : 0f,
-					via = !spot && p.Length > 5 ? p[5] : null });
+					via = !spot && p.Length > 5 ? p[5] : null };
+				// Optional 7th and 8th fields: which way to face on arrival (same two angles a waypoint saves).
+				if (spot && p.Length > 7)
+				{
+					poi.hasLook = true;
+					poi.rotX = float.Parse(p[6], CultureInfo.InvariantCulture);
+					poi.rotY = float.Parse(p[7], CultureInfo.InvariantCulture);
+				}
+				pois.Add(poi);
 			}
 		}
 

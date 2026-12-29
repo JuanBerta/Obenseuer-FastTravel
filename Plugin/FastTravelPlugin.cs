@@ -20,7 +20,7 @@ namespace FastTravelMod
 	public class FastTravelPlugin : BaseUnityPlugin
 	{
 		public const string Guid = "com.juanberta.obenseuer.fasttravel";
-		public const string Version = "1.0.24";
+		public const string Version = "1.0.25";
 
 		internal static ManualLogSource Log;
 		internal static ConfigEntry<KeyboardShortcut> OpenKey;
