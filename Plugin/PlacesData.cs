@@ -671,7 +671,7 @@ namespace FastTravelMod
 			"Tenement A|Tenement|Interior Tenement A|-|-\n" +
 			"Tenement B|Tenement|Interior Tenement B|-|-\n" +
 			"Hostel Warehom|Tenement|Interior Tenement Kolhola|19.03|4.91|-91|-16|-268.4\n" +
-			"Money Exchange|Tenement|Interior Tenement Kolhola|17.05|6.36\n" +
+			"Money Exchange|Tenement|Interior Tenement Kolhola|20.7|-0.32|-81.9|-12.2|98.8\n" +
 			"Portapotty|Mines|Open Sewer Mines|-35.91|43.11|-129.05\n" +
 			"Elevator to Exit|Mines|Open Sewer Mines|64.82|-17.08|-143.04\n" +
 			"Ore Drop Off|Mines|Open Sewer Mines|74.02|-46.54|-143.43\n" +
